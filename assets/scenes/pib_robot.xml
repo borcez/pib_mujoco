@@ -1,0 +1,93 @@
+<mujoco model="PIB Robot">
+  <compiler angle="radian" meshdir="." autolimits="true"/>
+
+  <option timestep="0.002" solver="Newton" iterations="4" tolerance="1e-10"/>
+
+  <visual>
+    <headlight ambient=".4 .4 .4" diffuse=".8 .8 .8" specular="0.1 0.1 0.1"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <!-- Ground plane texture -->
+    <texture name="groundplane" type="2d" builtin="checker" mark="edge"
+             rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+
+    <!-- Robot mesh files with STL -->
+    <mesh name="body" file="urdf_body.stl"/>
+    <mesh name="head_base" file="urdf_head_base.stl"/>
+    <mesh name="head" file="urdf_head.stl"/>
+    <mesh name="shoulder_vertical" file="urdf_shoulder_vertical.stl"/>
+    <mesh name="shoulder_horizontal" file="urdf_shoulder_horizontal.stl"/>
+    <mesh name="elbow_upper" file="urdf_elbow-upper.stl"/>
+    <mesh name="forearm" file="urdf_forearm.stl"/>
+    <mesh name="palm_left" file="urdf_palm_left.stl"/>
+    <mesh name="palm_right" file="urdf_palm_right.stl"/>
+
+    <!-- Materials -->
+    <material name="robot_grey" rgba="0.902 0.902 0.902 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="false"/>
+    <light pos="2 2 3" dir="-1 -1 -1.5" diffuse=".6 .6 .6"/>
+    <light pos="-2 2 3" dir="1 -1 -1.5" diffuse=".6 .6 .6"/>
+
+    <geom name="floor" size="0 0 .05" type="plane" material="groundplane" condim="3"/>
+
+    <!-- PIB Robot (simplified - just torso standing) -->
+    <body name="pib_base" pos="0 0 0">
+      <!-- Main body torso -->
+      <geom type="mesh" mesh="body" material="robot_grey"/>
+      <inertial pos="0 0 0.5" mass="14.7" diaginertia="1.0 1.0 0.1"/>
+
+      <!-- Head -->
+      <body name="head_assembly" pos="0 0 1.0">
+        <geom type="mesh" mesh="head_base" material="robot_grey"/>
+        <inertial pos="0 0 0.05" mass="0.3" diaginertia="0.01 0.01 0.01"/>
+
+        <body name="head" pos="0 0.05 0.1">
+          <geom type="mesh" mesh="head" material="robot_grey"/>
+          <inertial pos="0 0 0" mass="0.5" diaginertia="0.01 0.01 0.01"/>
+        </body>
+      </body>
+
+      <!-- Left arm -->
+      <body name="left_arm" pos="-0.2 0 0.85">
+        <geom type="mesh" mesh="shoulder_vertical" material="robot_grey"/>
+        <inertial pos="0 0 -0.1" mass="0.5" diaginertia="0.01 0.01 0.01"/>
+
+        <body name="left_forearm" pos="0 0 -0.3">
+          <geom type="mesh" mesh="forearm" material="robot_grey"/>
+          <inertial pos="0 0 -0.1" mass="0.3" diaginertia="0.005 0.005 0.005"/>
+
+          <body name="left_hand" pos="0 0 -0.2">
+            <geom type="mesh" mesh="palm_left" material="robot_grey"/>
+            <inertial pos="0 0 0" mass="0.1" diaginertia="0.001 0.001 0.001"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Right arm -->
+      <body name="right_arm" pos="0.2 0 0.85">
+        <geom type="mesh" mesh="shoulder_vertical" material="robot_grey"/>
+        <inertial pos="0 0 -0.1" mass="0.5" diaginertia="0.01 0.01 0.01"/>
+
+        <body name="right_forearm" pos="0 0 -0.3">
+          <geom type="mesh" mesh="forearm" material="robot_grey"/>
+          <inertial pos="0 0 -0.1" mass="0.3" diaginertia="0.005 0.005 0.005"/>
+
+          <body name="right_hand" pos="0 0 -0.2">
+            <geom type="mesh" mesh="palm_right" material="robot_grey"/>
+            <inertial pos="0 0 0" mass="0.1" diaginertia="0.001 0.001 0.001"/>
+          </body>
+        </body>
+      </body>
+
+    </body>
+  </worldbody>
+
+</mujoco>

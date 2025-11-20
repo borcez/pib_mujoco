@@ -1,0 +1,18 @@
+[
+  "pib_robot.xml",
+  "urdf_body.stl",
+  "urdf_camera_link.stl",
+  "urdf_elbow-lower.stl",
+  "urdf_elbow-upper.stl",
+  "urdf_finger_distal.stl",
+  "urdf_finger_proximal.stl",
+  "urdf_forearm.stl",
+  "urdf_head.stl",
+  "urdf_head_base.stl",
+  "urdf_palm_left.stl",
+  "urdf_palm_right.stl",
+  "urdf_shoulder_horizontal.stl",
+  "urdf_shoulder_vertical.stl",
+  "urdf_thumb_rotator_left.stl",
+  "urdf_thumb_rotator_right.stl"
+]
